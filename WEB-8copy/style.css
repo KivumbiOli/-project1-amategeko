@@ -1,0 +1,158 @@
+body {
+  background-color: lightblue;
+  color: black;
+  text-align: center;
+  margin: 0;
+  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  font-size: larger;
+}
+
+/* Full-page background slider */
+#bg-slider {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* behind all content */
+  overflow: hidden;
+}
+
+#bg-slider img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3; /* make it partially transparent */
+  animation: slideShow 45s infinite;
+}
+/* Smooth slide animation */
+@keyframes slideShow {
+  0% {
+    transform: translateX(0);
+    opacity: 0.3;
+  }
+  20% {
+    transform: translateX(-20%);
+    opacity: 0.3;
+  }
+  60% {
+    transform: translateX(-60%);
+    opacity: 0.3;
+  }
+  80% {
+    transform: translateX(80%);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.3;
+  }
+}
+
+/* Content in front */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 40%;
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.8
+  ); /* optional overlay for readability */
+  border-radius: 10px;
+  margin-top: 50px;
+}
+
+/* Hero title styling */
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 0.15em solid #27ae60; /* typing cursor */
+  background: linear-gradient(90deg, #27ae60, #2ecc71, #16a085, #1abc9c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: typing 4s steps(30, end), blink 0.75s step-end infinite,
+    gradientMove 5s linear infinite;
+  margin-top: 100px;
+  font-family: "Arial Black", sans-serif;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+/* Typing effect */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: 0%;
+  }
+}
+
+/* Hover zoom effect */
+.hero-title:hover {
+  transform: scale(1.1);
+  color: #2ecc71;
+}
+h2 {
+  color: #1e7e34;
+}
+
+button,
+a.button {
+  background-color: #28a745; /* Nice green */
+  color: white; /* White text */
+  padding: 12px 25px; /* Bigger padding */
+  font-size: 16px; /* Larger text */
+  font-weight: bold;
+  border: none;
+  border-radius: 8px; /* Rounded corners */
+  cursor: pointer;
+  text-decoration: none; /* Remove underline if link */
+  display: inline-block;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover effect */
+button:hover,
+a.button:hover {
+  background-color: #218838; /* Darker green on hover */
+  transform: scale(1.05); /* Slight zoom */
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Active (clicked) effect */
+button:active,
+a.button:active {
+  transform: scale(0.98);
+  background-color: #1e7e34;
+}

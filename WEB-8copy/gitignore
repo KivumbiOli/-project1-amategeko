@@ -1,0 +1,42 @@
+# ---- Node & JavaScript ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# Don't ignore lockfiles; commit them for reproducible installs
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ---- Build outputs ----
+dist/
+build/
+.next/
+out/
+.cache/
+coverage/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ---- Env & secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- OS & Editor junk ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# ---- Misc ----
+*.zip
+*.tar.gz
+*.tgz

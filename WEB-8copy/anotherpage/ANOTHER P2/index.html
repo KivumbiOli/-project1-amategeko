@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="rw">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ikizamini cy'amategeko y'umuhanda</title>
+    <style>
+      h1 {
+        background-color: white;
+        color: green;
+        text-align: center;
+      }
+      body {
+        text-align: center;
+        background-color: lightblue;
+      }
+
+      button,
+      a.button {
+        background-color: #28a745; /* Nice green */
+        color: white; /* White text */
+        padding: 12px 25px; /* Bigger padding */
+        font-size: 16px; /* Larger text */
+        font-weight: bold;
+        border: none;
+        border-radius: 8px; /* Rounded corners */
+        cursor: pointer;
+        text-decoration: none; /* Remove underline if link */
+        display: inline-block;
+        transition: 0.3s ease-in-out;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Hover effect */
+      button:hover,
+      a.button:hover {
+        background-color: #218838; /* Darker green on hover */
+        transform: scale(1.05); /* Slight zoom */
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Active (clicked) effect */
+      button:active,
+      a.button:active {
+        transform: scale(0.98);
+        background-color: #1e7e34;
+      }
+
+      time :left {
+        background-color: aqua;
+      }
+      #quiz-container,
+      #result {
+        display: none;
+      }
+    </style>
+  </head>
+  <h1>IPAGI Y'IKIZAMI</h1>
+  <br />
+  <body>
+    <h2>Pay Before Opening Exam</h2>
+
+    <label>Enter your MTN MoMo number:</label>
+    <input type="text" id="phone" placeholder="07XXXXXXXX" required />
+    <button onclick="startPayment()">Pay & Open Exam</button>
+
+    <p id="status"></p>
+
+    <script>
+      let referenceId = "";
+
+      async function startPayment() {
+        const phoneNumber = document.getElementById("phone").value;
+        const amount = 500; // exam fee
+        document.getElementById("status").innerText = "Requesting payment...";
+
+        const res = await fetch("http://localhost:5000/pay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phoneNumber, amount }),
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          referenceId = data.referenceId;
+          document.getElementById("status").innerText =
+            "Payment request sent. Please confirm on your phone...";
+          checkStatus();
+        } else {
+          document.getElementById("status").innerText = "Error: " + data.error;
+        }
+      }
+
+      async function checkStatus() {
+        const interval = setInterval(async () => {
+          const res = await fetch(
+            `http://localhost:5000/status/${referenceId}`
+          );
+          const data = await res.json();
+          if (data.status === "SUCCESSFUL") {
+            clearInterval(interval);
+            document.getElementById("status").innerText =
+              "Payment confirmed ✅ Opening exam...";
+            setTimeout(() => {
+              window.location.href = "exam.html"; // redirect to actual exam
+            }, 2000);
+          } else if (data.status === "FAILED") {
+            clearInterval(interval);
+            document.getElementById("status").innerText =
+              "Payment failed ❌ Please try again.";
+          }
+        }, 5000); // check every 5 seconds
+      }
+    </script>
+
+    <button onclick="startTest()">Tangira Ikizamini</button>
+
+    <div id="quiz-container">
+      <div id="timer">IGIHE: 20:00</div>
+      <form id="quiz-form"></form>
+      <button onclick="submitTest()">Soza Ikizamini</button>
+    </div>
+
+    <div id="result"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
